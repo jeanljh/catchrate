@@ -147,7 +147,7 @@ test('refusals and truncated output become per-test failures, not crashes', asyn
   let n = 0;
   const { client } = stubClient(() =>
     n++ === 0
-      ? { stop_reason: 'refusal', stop_details: { category: 'cyber' }, content: [], usage: {} }
+      ? { stop_reason: 'refusal', stop_details: { type: 'refusal', category: 'cyber' }, content: [], usage: {} }
       : { stop_reason: 'max_tokens', content: [{ type: 'text', text: '{"mutants": [' }], usage: {} },
   );
   const { failures } = await proposeWithLLM([recording, { ...recording, key: 'other' }], { provider: new ClaudeProvider({ client }), concurrency: 1 });

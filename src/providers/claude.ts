@@ -66,7 +66,9 @@ export class ClaudeProvider implements MutantProvider {
     }
 
     if (response.stop_reason === 'refusal') {
-      throw new ProposeError(`the model declined this request (${response.stop_details?.category ?? 'no category given'})`);
+      const details = response.stop_details;
+      const category = details?.type === 'refusal' ? details.category : null;
+      throw new ProposeError(`the model declined this request (${category ?? 'no category given'})`);
     }
     if (response.stop_reason === 'max_tokens') {
       throw new ProposeError('the response hit max_tokens before the JSON was complete');
